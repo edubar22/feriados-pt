@@ -50,6 +50,11 @@ class TestDados(unittest.TestCase):
         f = feriados("funchal", 2026)
         self.assertTrue(any(x.ambito == "regional" and x.data == date(2026, 7, 1) for x in f))
 
+    def test_nomes_limpos(self):
+        for m in municipios():
+            self.assertNotIn("<", m.nome)
+            self.assertRegex(m.id, r"^[a-z0-9-]+$")
+
     def test_procura_por_nome_e_codigo(self):
         self.assertEqual(municipio("Vila Real").id, "vila-real")
         self.assertEqual(municipio("ÉVORA".lower()).nome, "Évora")
@@ -88,5 +93,5 @@ class TestPaginas(unittest.TestCase):
         from feriados_pt.paginas import pagina_concelho
         m = municipio("porto")
         html = pagina_concelho(m, [m], date(2026, 12, 7))
-        self.assertIn("<title>Feriado municipal de Porto 2026: 24 de junho", html)
+        self.assertIn("<title>Feriado municipal do Porto 2026: 24 de junho · Feriados no Porto", html)
         self.assertIn('rel="canonical"', html)
