@@ -1,0 +1,28 @@
+{
+ "nacionais": [
+  {"nome": "Ano Novo", "regra": {"tipo": "fixo", "data": "01-01"}},
+  {"nome": "Carnaval", "regra": {"tipo": "pascoa", "dias": -47}, "facultativo": true, "nota": "Não é feriado obrigatório; costuma haver tolerância de ponto."},
+  {"nome": "Sexta-feira Santa", "regra": {"tipo": "pascoa", "dias": -2}},
+  {"nome": "Páscoa", "regra": {"tipo": "pascoa", "dias": 0}},
+  {"nome": "Dia da Liberdade", "regra": {"tipo": "fixo", "data": "04-25"}},
+  {"nome": "Dia do Trabalhador", "regra": {"tipo": "fixo", "data": "05-01"}},
+  {"nome": "Corpo de Deus", "regra": {"tipo": "pascoa", "dias": 60}},
+  {"nome": "Dia de Portugal, de Camões e das Comunidades Portuguesas", "regra": {"tipo": "fixo", "data": "06-10"}},
+  {"nome": "Assunção de Nossa Senhora", "regra": {"tipo": "fixo", "data": "08-15"}},
+  {"nome": "Implantação da República", "regra": {"tipo": "fixo", "data": "10-05"}},
+  {"nome": "Dia de Todos os Santos", "regra": {"tipo": "fixo", "data": "11-01"}},
+  {"nome": "Restauração da Independência", "regra": {"tipo": "fixo", "data": "12-01"}},
+  {"nome": "Imaculada Conceição", "regra": {"tipo": "fixo", "data": "12-08"}},
+  {"nome": "Natal", "regra": {"tipo": "fixo", "data": "12-25"}}
+ ],
+ "regionais": {
+  "Açores": [
+   {"nome": "Dia dos Açores (Segunda-feira do Espírito Santo)", "regra": {"tipo": "pascoa", "dias": 50}}
+  ],
+  "Madeira": [
+   {"nome": "Dia da Autonomia", "regra": {"tipo": "fixo", "data": "04-02"}, "desde": 2025},
+   {"nome": "Dia da Região Autónoma da Madeira", "regra": {"tipo": "fixo", "data": "07-01"}},
+   {"nome": "Primeira Oitava", "regra": {"tipo": "fixo", "data": "12-26"}}
+  ]
+ }
+}

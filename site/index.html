@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feriados de Portugal por concelho · calendário para subscrever</title>
+<meta name="description" content="Feriados nacionais, regionais e municipais dos 308 concelhos de Portugal, com pontes. Subscreva no iPhone, Google Calendar ou Outlook. Grátis e open source.">
+<meta name="theme-color" content="#0f5132">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f5132'/><rect x='6' y='9' width='20' height='17' rx='3' fill='white'/><rect x='6' y='9' width='20' height='5' fill='%23c8102e'/><circle cx='16' cy='20' r='3' fill='%230f5132'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <h1>Feriados de Portugal</h1>
+    <p class="lead">Os feriados do seu concelho no seu calendário. Nacionais, regionais e municipais, para os 308 concelhos, sempre atualizados.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="cartao procura" aria-labelledby="t-procura">
+    <label id="t-procura" for="q">Qual é o seu concelho?</label>
+    <div class="campo">
+      <input id="q" type="search" autocomplete="off" placeholder="Ex.: Porto, Braga, Funchal…" aria-controls="sugestoes" aria-expanded="false" role="combobox">
+      <ul id="sugestoes" role="listbox" hidden></ul>
+    </div>
+    <p id="estado" class="discreto" role="status">A carregar os 308 concelhos…</p>
+  </section>
+
+  <section id="resultado" class="cartao" hidden aria-live="polite">
+    <div class="cab">
+      <div>
+        <h2 id="r-nome"></h2>
+        <p id="r-distrito" class="discreto"></p>
+      </div>
+      <div class="anos" role="group" aria-label="Ano">
+        <button type="button" id="ano-ant" aria-label="Ano anterior">‹</button>
+        <strong id="r-ano"></strong>
+        <button type="button" id="ano-seg" aria-label="Ano seguinte">›</button>
+      </div>
+    </div>
+    <p id="r-aviso" class="aviso" hidden></p>
+
+    <h3>Adicionar ao calendário</h3>
+    <p class="discreto">Subscreva uma vez: os próximos anos aparecem sozinhos.</p>
+    <div class="botoes">
+      <a id="b-apple" class="botao principal">iPhone / Mac</a>
+      <a id="b-google" class="botao" target="_blank" rel="noopener">Google Calendar</a>
+      <a id="b-outlook" class="botao" target="_blank" rel="noopener">Outlook</a>
+      <a id="b-ics" class="botao" download>Descarregar .ics</a>
+      <button type="button" id="b-copiar" class="botao">Copiar link</button>
+    </div>
+    <details class="ajuda">
+      <summary>No Android, como faço?</summary>
+      <p>O Google Calendar no telemóvel não deixa subscrever links. Abra <strong>Google Calendar</strong> num computador com o botão acima e o calendário aparece também no telemóvel. Em alternativa, descarregue o .ics e abra-o.</p>
+    </details>
+
+    <h3>Feriados</h3>
+    <ol id="r-lista" class="lista"></ol>
+
+    <div id="r-pontes-bloco" hidden>
+      <h3>Pontes possíveis</h3>
+      <ul id="r-pontes" class="lista pontes"></ul>
+    </div>
+  </section>
+
+  <section class="cartao" aria-labelledby="t-prox">
+    <h2 id="t-prox">Próximos feriados municipais</h2>
+    <ul id="proximos" class="lista compacta"></ul>
+  </section>
+
+  <section class="cartao">
+    <h2>Outros calendários</h2>
+    <ul class="lista links">
+      <li><a href="ics/nacionais.ics">Só feriados nacionais (.ics)</a></li>
+      <li><a href="ics/municipais.ics">Todos os feriados municipais do país (.ics)</a></li>
+      <li><a href="api/v1/concelhos.json">API JSON para programadores</a></li>
+    </ul>
+  </section>
+
+  <section class="cartao nota">
+    <h2>Bom saber</h2>
+    <p>Os feriados municipais não são obrigatórios para empresas privadas: dependem do contrato ou da convenção coletiva. A função pública e as escolas costumam fechar.</p>
+    <p>Encontrou um erro? Os dados são abertos e qualquer pessoa pode corrigir. <a id="link-erro" href="https://github.com/edubar22/feriados-pt/issues/new?template=correcao.yml">Diga-nos qual é o feriado certo</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap rodape">
+  <p>Projeto open source <a href="https://github.com/edubar22/feriados-pt">feriados-pt</a>. Código MIT, dados CC BY-SA 4.0 (baseados na Wikipédia em português e nos sites das câmaras).</p>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

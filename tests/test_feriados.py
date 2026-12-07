@@ -1,0 +1,77 @@
+import unittest
+from datetime import date
+
+from feriados_pt import feriados, municipio, municipios, pascoa, pontes
+from feriados_pt.core import data_da_regra
+from feriados_pt.ics import calendario
+
+
+class TestPascoa(unittest.TestCase):
+    def test_datas_conhecidas(self):
+        for ano, d in [(2024, date(2024, 3, 31)), (2025, date(2025, 4, 20)),
+                       (2026, date(2026, 4, 5)), (2027, date(2027, 3, 28)), (2038, date(2038, 4, 25))]:
+            self.assertEqual(pascoa(ano), d)
+
+
+class TestRegras(unittest.TestCase):
+    def test_semana(self):
+        # Maia: segunda-feira após o 2.º domingo de julho de 2026 (domingo 12) -> 13
+        r = {"tipo": "semana", "mes": 7, "ordem": 2, "dia_semana": 7, "dias": 1}
+        self.assertEqual(data_da_regra(r, 2026), date(2026, 7, 13))
+        # Lousada: segunda após o último domingo de julho de 2026 (26) -> 27
+        r = {"tipo": "semana", "mes": 7, "ordem": -1, "dia_semana": 7, "dias": 1}
+        self.assertEqual(data_da_regra(r, 2026), date(2026, 7, 27))
+        # Último domingo de dezembro de 2026 é dia 27
+        r = {"tipo": "semana", "mes": 12, "ordem": -1, "dia_semana": 7}
+        self.assertEqual(data_da_regra(r, 2026), date(2026, 12, 27))
+
+    def test_ascensao(self):
+        self.assertEqual(data_da_regra({"tipo": "pascoa", "dias": 39}, 2026), date(2026, 5, 14))
+
+
+class TestDados(unittest.TestCase):
+    def test_308_concelhos_unicos(self):
+        ms = municipios()
+        self.assertEqual(len(ms), 308)
+        self.assertEqual(len({m.id for m in ms}), 308)
+        self.assertEqual(len({m.codigo for m in ms}), 308)
+
+    def test_todas_as_regras_funcionam(self):
+        for m in municipios():
+            for ano in range(2020, 2040):
+                data_da_regra(m.feriado["regra"], ano)
+
+    def test_porto(self):
+        f = feriados("porto", 2026)
+        self.assertIn(date(2026, 6, 24), [x.data for x in f])
+        self.assertEqual(len([x for x in f if not x.facultativo]), 14)
+
+    def test_funchal_tem_regionais(self):
+        f = feriados("funchal", 2026)
+        self.assertTrue(any(x.ambito == "regional" and x.data == date(2026, 7, 1) for x in f))
+
+    def test_procura_por_nome_e_codigo(self):
+        self.assertEqual(municipio("Vila Real").id, "vila-real")
+        self.assertEqual(municipio("ÉVORA".lower()).nome, "Évora")
+
+
+class TestPontes(unittest.TestCase):
+    def test_ponte_de_terca_e_quinta(self):
+        # 2026: 1 de dezembro é terça -> ponte a 30 de novembro; Corpo de Deus (4 jun) é quinta -> 5 jun
+        dias = [d for d, _ in pontes(feriados(None, 2026))]
+        self.assertIn(date(2026, 11, 30), dias)
+        self.assertIn(date(2026, 6, 5), dias)
+
+
+class TestIcs(unittest.TestCase):
+    def test_formato(self):
+        txt = calendario("Feriados Porto", "x", feriados("porto", 2026), "porto")
+        self.assertTrue(txt.startswith("BEGIN:VCALENDAR\r\n"))
+        self.assertTrue(txt.endswith("END:VCALENDAR\r\n"))
+        for linha in txt.split("\r\n"):
+            self.assertLessEqual(len(linha.encode()), 75)
+        self.assertIn("DTSTART;VALUE=DATE:20260624", txt)
+
+
+if __name__ == "__main__":
+    unittest.main()

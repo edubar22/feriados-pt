@@ -1,0 +1,31 @@
+name: Corrigir um feriado
+description: A data ou o nome de um feriado municipal está errado ou mudou.
+title: "Correção: "
+labels: ["dados"]
+body:
+  - type: input
+    id: concelho
+    attributes:
+      label: Concelho
+      placeholder: Ex.: Ponte de Lima
+    validations:
+      required: true
+  - type: input
+    id: data
+    attributes:
+      label: Data certa do feriado municipal
+      description: Data fixa (ex. 4 de março) ou regra (ex. segunda-feira a seguir ao 2.º domingo de julho).
+    validations:
+      required: true
+  - type: input
+    id: nome
+    attributes:
+      label: Motivo do feriado
+      placeholder: Ex.: Fundação da vila
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Link para o site da câmara, edital ou Diário da República. Sem fonte não conseguimos confirmar.
+    validations:
+      required: true
