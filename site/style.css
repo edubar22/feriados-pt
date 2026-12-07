@@ -69,3 +69,12 @@ input[type=search]:focus { outline: none; border-color: var(--verde); }
 .links li { padding: 8px 0; }
 .nota p { margin: .4em 0; }
 .rodape { color: var(--discreto); font-size: .85rem; padding-bottom: 40px; }
+.topo.pequeno { padding: 24px 0 64px; }
+.topo.pequeno h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+.topo a { color: #fff; }
+.migalhas { margin: 0 0 8px; font-size: .9rem; opacity: .85; }
+.contagem { background: var(--verde-claro); color: var(--texto); border-left: 4px solid var(--verde); border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+.destaque > p:first-of-type { margin-top: 0; }
+.grelha { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 16px; }
+.grelha a { text-decoration: none; }
+.grelha a:hover { text-decoration: underline; }

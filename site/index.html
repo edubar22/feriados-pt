@@ -6,7 +6,12 @@
 <title>Feriados de Portugal por concelho · calendário para subscrever</title>
 <meta name="description" content="Feriados nacionais, regionais e municipais dos 308 concelhos de Portugal, com pontes. Subscreva no iPhone, Google Calendar ou Outlook. Grátis e open source.">
 <meta name="theme-color" content="#0f5132">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f5132'/><rect x='6' y='9' width='20' height='17' rx='3' fill='white'/><rect x='6' y='9' width='20' height='5' fill='%23c8102e'/><circle cx='16' cy='20' r='3' fill='%230f5132'/></svg>">
+<link rel="icon" href="favicon.svg">
+<link rel="canonical" href="https://edubar22.github.io/feriados-pt/">
+<meta property="og:title" content="Feriados de Portugal por concelho">
+<meta property="og:description" content="Os feriados do seu concelho no seu calendário: nacionais, regionais e municipais dos 308 concelhos, com pontes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -39,6 +44,7 @@
         <button type="button" id="ano-seg" aria-label="Ano seguinte">›</button>
       </div>
     </div>
+    <p id="r-contagem" class="contagem" hidden></p>
     <p id="r-aviso" class="aviso" hidden></p>
 
     <h3>Adicionar ao calendário</h3>
@@ -61,7 +67,9 @@
     <div id="r-pontes-bloco" hidden>
       <h3>Pontes possíveis</h3>
       <ul id="r-pontes" class="lista pontes"></ul>
+      <p class="discreto">Quer as pontes no calendário? Use o <a id="b-pontes">calendário com pontes</a>.</p>
     </div>
+    <p><a id="r-pagina">Página do concelho</a></p>
   </section>
 
   <section class="cartao" aria-labelledby="t-prox">
@@ -72,6 +80,7 @@
   <section class="cartao">
     <h2>Outros calendários</h2>
     <ul class="lista links">
+      <li><a href="concelhos/">Os 308 concelhos, por distrito (com um calendário por distrito)</a></li>
       <li><a href="ics/nacionais.ics">Só feriados nacionais (.ics)</a></li>
       <li><a href="ics/municipais.ics">Todos os feriados municipais do país (.ics)</a></li>
       <li><a href="api/v1/concelhos.json">API JSON para programadores</a></li>
