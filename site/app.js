@@ -4,7 +4,8 @@
   const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const base = new URL(".", location.href);
-  const hoje = new Date().toISOString().slice(0, 10);
+  const agora = new Date();
+  const hoje = new Date(agora.getTime() - agora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const semAcentos = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const fmt = (iso) => {
     const d = new Date(iso + "T12:00:00");
@@ -77,7 +78,9 @@
     $("resultado").hidden = false;
     $("r-nome").textContent = c.nome;
     $("r-distrito").textContent = c.distrito === "Açores" ? "Região Autónoma dos Açores"
-      : c.distrito === "Madeira" ? "Região Autónoma da Madeira" : "Distrito de " + c.distrito;
+      : c.distrito === "Madeira" ? "Região Autónoma da Madeira"
+      : c.distrito === "Porto" ? "Distrito do Porto" : c.distrito === "Guarda" ? "Distrito da Guarda"
+      : "Distrito de " + c.distrito;
     $("r-ano").textContent = ano;
     const anos = Object.keys(c.anos).map(Number);
     $("ano-ant").disabled = ano <= Math.min(...anos);
@@ -98,6 +101,10 @@
       catch (_) { prompt("Copie o link:", urlIcs); }
       setTimeout(() => ($("b-copiar").textContent = "Copiar link"), 2000);
     };
+
+    $("r-pagina").href = `concelho/${c.id}/`;
+    $("r-pagina").textContent = `Página de ${c.nome}, para partilhar`;
+    $("b-pontes").href = new URL(`ics/pontes/${c.id}.ics`, base).href.replace(/^https?:/, "webcal:");
 
     const dados = c.anos[ano];
     const ol = $("r-lista");
@@ -123,6 +130,20 @@
       ul.appendChild(li);
     });
     $("r-pontes-bloco").hidden = !dados.pontes.length;
+
+    const cont = $("r-contagem");
+    const anoAtual = hoje.slice(0, 4);
+    const seguintes = [...(c.anos[anoAtual]?.feriados || []), ...(c.anos[Number(anoAtual) + 1]?.feriados || [])]
+      .filter((f) => !f.facultativo && f.data >= hoje);
+    cont.hidden = !seguintes.length;
+    if (seguintes.length) {
+      const p = seguintes[0];
+      const dias = Math.round((new Date(p.data + "T00:00:00") - new Date(hoje + "T00:00:00")) / 864e5);
+      const quando = dias === 0 ? "é hoje" : dias === 1 ? "é amanhã" : `é daqui a ${dias} dias`;
+      const faltam = seguintes.filter((f) => f.data.startsWith(anoAtual)).length;
+      cont.innerHTML = `O próximo feriado, <strong>${p.nome}</strong>, ${quando}.` +
+        (faltam ? ` Faltam ${faltam} feriado${faltam > 1 ? "s" : ""} em ${anoAtual}.` : "");
+    }
   }
 
   $("ano-ant").onclick = () => { ano--; desenhar(); };

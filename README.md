@@ -6,6 +6,8 @@
 
 Escolha o concelho, carregue em *iPhone / Mac*, *Google Calendar* ou *Outlook* e pronto: os feriados dos próximos anos aparecem sozinhos, porque os calendários são atualizados todos os meses.
 
+Cada concelho tem também uma página própria, fácil de partilhar, por exemplo [edubar22.github.io/feriados-pt/concelho/braga/](https://edubar22.github.io/feriados-pt/concelho/braga/), e há uma [lista dos 308 concelhos por distrito](https://edubar22.github.io/feriados-pt/concelhos/).
+
 ## Porquê?
 
 Os calendários de feriados que vêm no telemóvel só trazem os nacionais. Os feriados municipais (São João no Porto, Santo António em Lisboa, Ascensão em dezenas de concelhos…) ficam de fora, e muitos mudam de data todos os anos porque dependem da Páscoa ou de um domingo de festa. Este projeto junta tudo num só sítio, aberto e corrigível por qualquer pessoa.
@@ -15,6 +17,8 @@ Os calendários de feriados que vêm no telemóvel só trazem os nacionais. Os f
 | Calendário | Link |
 |---|---|
 | Um concelho (nacionais + regionais + municipal) | `https://edubar22.github.io/feriados-pt/ics/<concelho>.ics` (ex.: [`porto.ics`](https://edubar22.github.io/feriados-pt/ics/porto.ics)) |
+| Um concelho, com os dias de ponte | `https://edubar22.github.io/feriados-pt/ics/pontes/<concelho>.ics` |
+| Um distrito (nacionais + todos os municipais do distrito) | `https://edubar22.github.io/feriados-pt/ics/distritos/<distrito>.ics` (ex.: [`braga.ics`](https://edubar22.github.io/feriados-pt/ics/distritos/braga.ics)) |
 | Só nacionais | [`nacionais.ics`](https://edubar22.github.io/feriados-pt/ics/nacionais.ics) |
 | Todos os feriados municipais do país | [`municipais.ics`](https://edubar22.github.io/feriados-pt/ics/municipais.ics) |
 

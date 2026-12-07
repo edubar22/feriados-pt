@@ -48,7 +48,8 @@ def calendario(nome: str, descricao: str, feriados: list[Feriado], chave: str,
     for f in sorted(feriados):
         titulo = f.nome + (" (facultativo)" if f.facultativo else "")
         desc = {"nacional": "Feriado nacional", "regional": "Feriado regional",
-                "municipal": "Feriado municipal"}[f.ambito]
+                "municipal": "Feriado municipal",
+                "ponte": "Dia de ponte possível (não é feriado)"}[f.ambito]
         if f.nota:
             desc += ". " + f.nota
         linhas += [

@@ -75,3 +75,18 @@ class TestIcs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPaginas(unittest.TestCase):
+    def test_regra_em_texto(self):
+        from feriados_pt.paginas import regra_em_texto
+        self.assertEqual(regra_em_texto({"tipo": "fixo", "data": "06-24"}), "todos os anos a 24 de junho")
+        self.assertEqual(regra_em_texto({"tipo": "semana", "mes": 7, "ordem": 2, "dia_semana": 7, "dias": 1}),
+                         "na segunda-feira a seguir ao segundo domingo de julho")
+
+    def test_pagina_concelho(self):
+        from feriados_pt.paginas import pagina_concelho
+        m = municipio("porto")
+        html = pagina_concelho(m, [m], date(2026, 12, 7))
+        self.assertIn("<title>Feriado municipal de Porto 2026: 24 de junho", html)
+        self.assertIn('rel="canonical"', html)

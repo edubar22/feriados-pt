@@ -7,8 +7,9 @@ from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
-from .core import feriados, municipios, nacionais, pontes
+from .core import Feriado, feriados, municipios, nacionais, pontes
 from .ics import calendario
+from .paginas import _slug, escrever
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -65,6 +66,10 @@ def build(destino: str | Path, hoje: date | None = None) -> Path:
         _ics(out / "ics" / f"{m.id}.ics", calendario(
             f"Feriados {m.nome}", f"Feriados nacionais{', regionais' if m.regiao else ''} e municipal de {m.nome}.",
             eventos, m.id))
+        _ics(out / "ics" / "pontes" / f"{m.id}.ics", calendario(
+            f"Feriados e pontes {m.nome}", f"Feriados de {m.nome} e os dias de ponte possíveis.",
+            eventos + [Feriado(d, f"Ponte ({f.nome})", "ponte") for ano in anos
+                       for d, f in pontes(feriados(m, ano))], f"pontes-{m.id}"))
         indice.append({"id": m.id, "nome": m.nome, "distrito": m.distrito, "codigo": m.codigo,
                        "feriado": m.feriado["nome"], "verificar": bool(m.verificar)})
 
@@ -74,6 +79,16 @@ def build(destino: str | Path, hoje: date | None = None) -> Path:
     _ics(out / "ics" / "municipais.ics", calendario(
         "Feriados municipais de Portugal", "Os feriados dos 308 concelhos de Portugal.",
         [replace(f, nome=f"{m.nome}: {f.nome}") for m, f in todos_municipais], "municipais"))
+    distritos: dict[str, list] = {}
+    for m, f in todos_municipais:
+        distritos.setdefault(m.distrito, []).append(replace(f, nome=f"{m.nome}: {f.nome}"))
+    for d, lista in distritos.items():
+        regionais_d = [f for ano in anos for f in feriados(next(x for x in ms if x.distrito == d), ano)
+                       if f.ambito == "regional"]
+        _ics(out / "ics" / "distritos" / f"{_slug(d)}.ics", calendario(
+            f"Feriados {d}", f"Feriados nacionais e todos os feriados municipais de {d}.",
+            nac + regionais_d + lista, f"distrito-{_slug(d)}"))
+    escrever(out, ms, hoje)
     _json(out / "api" / "v1" / "concelhos.json", indice)
     _json(out / "api" / "v1" / "nacionais.json",
           {str(a): [_f(f) for f in nacionais(a)] for a in anos})
