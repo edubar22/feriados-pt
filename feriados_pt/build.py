@@ -62,6 +62,7 @@ def build(destino: str | Path, hoje: date | None = None) -> Path:
         _json(out / "api" / "v1" / "concelhos" / f"{m.id}.json",
               {"id": m.id, "nome": m.nome, "distrito": m.distrito, "codigo": m.codigo,
                "feriado_municipal": m.feriado["nome"], "verificar": m.verificar or None,
+               "fonte": m.fonte or None,
                "anos": por_ano})
         _ics(out / "ics" / f"{m.id}.ics", calendario(
             f"Feriados {m.nome}", f"Feriados nacionais{', regionais' if m.regiao else ''} e municipal {de(m.nome)}.",

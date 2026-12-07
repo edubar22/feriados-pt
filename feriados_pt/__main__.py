@@ -10,6 +10,7 @@ import argparse
 from datetime import date
 
 from .core import feriados, municipio, pontes
+from .paginas import em
 
 DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 
@@ -26,7 +27,7 @@ def main() -> None:
         return
     m = municipio(a.concelho) if a.concelho else None
     lista = feriados(m, a.ano)
-    print(f"Feriados {a.ano}" + (f" em {m.nome} ({m.distrito})" if m else " nacionais"))
+    print(f"Feriados {a.ano}" + (f" {em(m.nome)} ({m.distrito})" if m else " nacionais"))
     for f in lista:
         extra = " (facultativo)" if f.facultativo else ""
         print(f"  {f.data:%d/%m} {DIAS[f.data.weekday()]:<8} {f.nome}{extra}")

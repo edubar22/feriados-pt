@@ -95,3 +95,18 @@ class TestPaginas(unittest.TestCase):
         html = pagina_concelho(m, [m], date(2026, 12, 7))
         self.assertIn("<title>Feriado municipal do Porto 2026: 24 de junho · Feriados no Porto", html)
         self.assertIn('rel="canonical"', html)
+
+
+class TestBuild(unittest.TestCase):
+    def test_build_completo(self):
+        import tempfile
+        from pathlib import Path
+        from feriados_pt.build import build
+        with tempfile.TemporaryDirectory() as t:
+            out = build(Path(t) / "dist", date(2026, 12, 7))
+            self.assertTrue((out / "en" / "index.html").exists())
+            self.assertTrue((out / "ics" / "pontes" / "porto.ics").exists())
+            self.assertTrue((out / "ics" / "distritos" / "braga.ics").exists())
+            html = (out / "concelho" / "ponte-de-lima" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("cm-pontedelima.pt", html)
+            self.assertIn("wa.me", html)

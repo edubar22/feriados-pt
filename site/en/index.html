@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portugal public holidays by municipality · subscribable calendar</title>
+<meta name="description" content="National, regional and municipal public holidays for all 308 Portuguese municipalities, with bridge days. Subscribe in Google Calendar, Apple Calendar or Outlook. Free and open source.">
+<meta name="theme-color" content="#0f5132">
+<link rel="icon" href="../favicon.svg">
+<link rel="canonical" href="https://edubar22.github.io/feriados-pt/en/">
+<link rel="alternate" hreflang="pt-PT" href="https://edubar22.github.io/feriados-pt/">
+<link rel="alternate" hreflang="en" href="https://edubar22.github.io/feriados-pt/en/">
+<meta property="og:title" content="Portugal public holidays by municipality">
+<meta property="og:description" content="Your local holidays in your calendar: national, regional and municipal holidays for all 308 Portuguese municipalities.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-raiz="../">
+<header class="topo">
+  <div class="wrap">
+    <p class="idioma"><a href="../" hreflang="pt-PT" lang="pt-PT">Português</a></p>
+    <h1>Portugal public holidays</h1>
+    <p class="lead">Your local holidays in your calendar. National, regional and municipal holidays for all 308 municipalities, always up to date.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="cartao procura" aria-labelledby="t-procura">
+    <label id="t-procura" for="q">Which municipality (concelho) do you live or work in?</label>
+    <div class="campo">
+      <input id="q" type="search" autocomplete="off" placeholder="E.g. Lisboa, Porto, Faro…" aria-controls="sugestoes" aria-expanded="false" role="combobox">
+      <ul id="sugestoes" role="listbox" hidden></ul>
+    </div>
+    <p id="estado" class="discreto" role="status">Loading the 308 municipalities…</p>
+  </section>
+
+  <section id="resultado" class="cartao" hidden aria-live="polite">
+    <div class="cab">
+      <div>
+        <h2 id="r-nome"></h2>
+        <p id="r-distrito" class="discreto"></p>
+      </div>
+      <div class="anos" role="group" aria-label="Year">
+        <button type="button" id="ano-ant" aria-label="Previous year">‹</button>
+        <strong id="r-ano"></strong>
+        <button type="button" id="ano-seg" aria-label="Next year">›</button>
+      </div>
+    </div>
+    <p id="r-contagem" class="contagem" hidden></p>
+    <p id="r-aviso" class="aviso" hidden></p>
+
+    <h3>Add to your calendar</h3>
+    <p class="discreto">Subscribe once: future years show up on their own.</p>
+    <div class="botoes">
+      <a id="b-apple" class="botao principal">iPhone / Mac</a>
+      <a id="b-google" class="botao" target="_blank" rel="noopener">Google Calendar</a>
+      <a id="b-outlook" class="botao" target="_blank" rel="noopener">Outlook</a>
+      <a id="b-ics" class="botao" download>Download .ics</a>
+      <button type="button" id="b-copiar" class="botao">Copy link</button>
+      <a id="b-whatsapp" class="botao whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <details class="ajuda">
+      <summary>On Android, how do I do it?</summary>
+      <p>The Google Calendar phone app can't subscribe to links. Use the <strong>Google Calendar</strong> button above on a computer and the calendar will also show up on your phone. Or download the .ics file and open it.</p>
+    </details>
+
+    <h3>Holidays</h3>
+    <ol id="r-lista" class="lista"></ol>
+
+    <div id="r-pontes-bloco" hidden>
+      <h3>Possible bridge days</h3>
+      <p class="discreto">In Portugal a "ponte" (bridge) is a working day squeezed between a holiday and the weekend, which many people take off.</p>
+      <ul id="r-pontes" class="lista pontes"></ul>
+      <p class="discreto">Want bridge days in your calendar? Use the <a id="b-pontes">calendar with bridge days</a>.</p>
+    </div>
+    <p><a id="r-pagina">Municipality page</a></p>
+  </section>
+
+  <section class="cartao" aria-labelledby="t-prox">
+    <h2 id="t-prox">Upcoming municipal holidays</h2>
+    <ul id="proximos" class="lista compacta"></ul>
+  </section>
+
+  <section class="cartao">
+    <h2>Other calendars</h2>
+    <ul class="lista links">
+      <li><a href="../concelhos/">All 308 municipalities by district (with one calendar per district)</a></li>
+      <li><a href="../ics/nacionais.ics">National holidays only (.ics)</a></li>
+      <li><a href="../ics/municipais.ics">Every municipal holiday in the country (.ics)</a></li>
+      <li><a href="../api/v1/concelhos.json">JSON API for developers</a></li>
+    </ul>
+  </section>
+
+  <section class="cartao nota">
+    <h2>Good to know</h2>
+    <p>Municipal holidays are not mandatory for private employers in Portugal: it depends on your contract or collective agreement. The câmara (town hall), public services and schools usually close.</p>
+    <p>Carnival is not an official holiday, but most public services give the day off.</p>
+    <p>Found a mistake? The data is open and anyone can fix it. <a id="link-erro" href="https://github.com/edubar22/feriados-pt/issues/new?template=correcao.yml">Tell us the right date</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap rodape">
+  <p>Open source project <a href="https://github.com/edubar22/feriados-pt">feriados-pt</a>. Code MIT, data CC BY-SA 4.0 (based on Portuguese Wikipedia and the municipalities' websites).</p>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>

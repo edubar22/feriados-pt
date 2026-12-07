@@ -157,6 +157,12 @@ def pagina_concelho(m: Municipio, vizinhos: list[Municipio], hoje: date) -> str:
     <ol class="lista ano">{"".join(_linha(f) for f in lista)}</ol>
     {pontes_html}
   </section>""")
+    if m.fonte:
+        fonte = f'Fonte: <a href="{escape(m.fonte)}" rel="nofollow noopener">{escape(_dominio(m.fonte))}</a>.'
+    else:
+        fonte = ('Fonte: <a href="https://pt.wikipedia.org/wiki/Feriados_em_Portugal" rel="noopener">Wikipédia</a>. '
+                 'Ainda sem fonte oficial: <a href="https://github.com/edubar22/feriados-pt/issues/new?template=correcao.yml">'
+                 'conhece o link da câmara?</a>')
     viz = "".join(f'<li><a href="../{v.id}/">{escape(v.nome)}</a></li>' for v in vizinhos if v.id != m.id)
     regiao = (f" Como fica {_onde(m)}, tem também os feriados regionais." if m.regiao else "")
     return _cabeca(titulo, desc, url, "../../") + f"""<header class="topo pequeno">
@@ -172,6 +178,8 @@ def pagina_concelho(m: Municipio, vizinhos: list[Municipio], hoje: date) -> str:
     <p>Em {ano}, o feriado municipal {escape(de(m.nome))} calha a <strong>{DIAS[f0.data.weekday()]}, {_data_longa(f0.data)}</strong>.
     Em {ano + 1} é a {DIAS[fm[ano + 1].data.weekday()]}, {_data_longa(fm[ano + 1].data)}.{regiao}</p>
     {aviso}
+    <p class="discreto fonte">{fonte}</p>
+    <p><a class="botao whatsapp" href="https://wa.me/?text={quote(f"Feriado municipal {de(m.nome)} em {ano}: {DIAS[f0.data.weekday()]}, {_data_longa(f0.data)} ({m.feriado['nome']}). Todos os feriados: {url}")}" target="_blank" rel="noopener">Partilhar no WhatsApp</a></p>
     <h3>Adicionar ao calendário</h3>
     <p class="discreto">Subscreva uma vez e os feriados dos próximos anos aparecem sozinhos.</p>
     {_botoes(m)}
@@ -225,6 +233,11 @@ def pagina_lista(ms: list[Municipio], hoje: date) -> str:
 """
 
 
+def _dominio(url: str) -> str:
+    from urllib.parse import urlparse
+    return urlparse(url).netloc.removeprefix("www.") or url
+
+
 def _slug(s: str) -> str:
     import re
     import unicodedata
@@ -242,7 +255,7 @@ def escrever(out: Path, ms: list[Municipio], hoje: date) -> None:
         p.write_text(pagina_concelho(m, por[m.distrito], hoje), encoding="utf-8")
     (out / "concelhos").mkdir(exist_ok=True)
     (out / "concelhos" / "index.html").write_text(pagina_lista(ms, hoje), encoding="utf-8")
-    urls = [f"{SITE}/", f"{SITE}/concelhos/"] + [f"{SITE}/concelho/{m.id}/" for m in ms]
+    urls = [f"{SITE}/", f"{SITE}/en/", f"{SITE}/concelhos/"] + [f"{SITE}/concelho/{m.id}/" for m in ms]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{hoje.isoformat()}</lastmod></url>\n" for u in urls)
