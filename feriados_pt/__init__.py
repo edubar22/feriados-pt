@@ -4,4 +4,4 @@ from .core import (Feriado, Municipio, data_da_regra, feriados, municipio,
 
 __all__ = ["Feriado", "Municipio", "data_da_regra", "feriados", "municipio",
            "municipios", "nacionais", "pascoa", "pontes", "regionais"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

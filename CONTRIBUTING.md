@@ -9,9 +9,10 @@ Abra um [pedido de correção](../../issues/new?template=correcao.yml) com o con
 ## Corrigir diretamente
 
 1. Edite a linha do concelho em [`data/municipios.json`](data/municipios.json).
-2. Se a data estava marcada com `verificar` e confirmou-a numa fonte oficial, apague o campo `verificar`.
-3. Corra os testes: `python -m unittest discover -s tests`
-4. Abra um pull request com o link da fonte.
+2. Acrescente o campo `"fonte"` com o link da fonte oficial (site da câmara, edital ou Diário da República).
+3. Se a data estava marcada com `verificar` e confirmou-a numa fonte oficial, apague o campo `verificar`.
+4. Corra os testes: `python -m unittest discover -s tests`
+5. Abra um pull request com o link da fonte.
 
 ### Formato das regras
 

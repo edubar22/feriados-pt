@@ -9,7 +9,9 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+_AQUI = Path(__file__).resolve().parent
+# No pacote instalado (PyPI) os dados vêm dentro de feriados_pt/data; no repositório estão em data/.
+DATA_DIR = _AQUI / "data" if (_AQUI / "data").is_dir() else _AQUI.parent / "data"
 
 
 def pascoa(ano: int) -> date:
@@ -70,6 +72,7 @@ class Municipio:
     codigo: str
     feriado: dict
     verificar: str = ""
+    fonte: str = ""  # link para a fonte oficial (site da câmara, edital, Diário da República)
 
     @property
     def regiao(self) -> str | None:

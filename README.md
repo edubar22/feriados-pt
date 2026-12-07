@@ -2,7 +2,7 @@
 
 **Os feriados do seu concelho, no seu calendário.** Feriados nacionais, regionais (Açores e Madeira) e municipais dos **308 concelhos de Portugal**, com as pontes, em calendários `.ics` para subscrever no iPhone, Google Calendar ou Outlook.
 
-👉 **Site:** https://edubar22.github.io/feriados-pt/
+👉 **Site:** https://edubar22.github.io/feriados-pt/ · [English](https://edubar22.github.io/feriados-pt/en/)
 
 Escolha o concelho, carregue em *iPhone / Mac*, *Google Calendar* ou *Outlook* e pronto: os feriados dos próximos anos aparecem sozinhos, porque os calendários são atualizados todos os meses.
 
@@ -35,6 +35,13 @@ Ficheiros estáticos, sem chave e sem limites:
 ## Em Python
 
 Sem dependências (Python 3.10+):
+
+```bash
+pip install feriados-pt
+feriados-pt porto                      # depois de instalado
+```
+
+Ou a partir do código:
 
 ```bash
 python -m feriados_pt porto            # feriados deste ano no Porto, com pontes
