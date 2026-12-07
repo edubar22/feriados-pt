@@ -21,6 +21,26 @@ def _data_longa(d: date) -> str:
     return f"{d.day} de {MESES[d.month - 1]}"
 
 
+_MASC = {"Porto", "Funchal", "Cartaxo", "Barreiro", "Seixal", "Montijo", "Bombarral", "Redondo", "Crato",
+         "Sabugal", "Fundão", "Entroncamento", "Sardoal", "Alandroal", "Cadaval", "Gavião", "Corvo",
+         "Nordeste", "Porto Moniz", "Porto Santo", "Marco de Canaveses", "Peso da Régua"}
+_FEM = {"Guarda", "Amadora", "Figueira da Foz", "Nazaré", "Lousã", "Batalha", "Moita", "Golegã", "Chamusca",
+        "Mealhada", "Murtosa", "Trofa", "Lourinhã", "Azambuja", "Madalena", "Horta", "Povoação",
+        "Calheta (Açores)", "Calheta (Madeira)", "Ribeira Grande", "Ribeira Brava", "Ponta do Sol",
+        "Vidigueira", "Mêda", "Covilhã", "Sertã", "Maia", "Praia da Vitória", "Marinha Grande",
+        "Figueira de Castelo Rodrigo", "Pampilhosa da Serra"}
+
+
+def de(nome: str) -> str:
+    """'de Braga', 'do Porto', 'da Maia'."""
+    return ("do " if nome in _MASC else "da " if nome in _FEM else "de ") + nome
+
+
+def em(nome: str) -> str:
+    """'em Braga', 'no Porto', 'na Maia'."""
+    return ("no " if nome in _MASC else "na " if nome in _FEM else "em ") + nome
+
+
 def nome_distrito(d: str) -> str:
     if d == "Açores":
         return "Região Autónoma dos Açores"
@@ -113,9 +133,9 @@ def pagina_concelho(m: Municipio, vizinhos: list[Municipio], hoje: date) -> str:
     anos = [ano, ano + 1]
     fm = {a: next(f for f in feriados(m, a) if f.ambito == "municipal") for a in anos}
     f0 = fm[ano]
-    titulo = f"Feriado municipal de {m.nome} {ano}: {_data_longa(f0.data)} · Feriados em {m.nome}"
-    desc = (f"O feriado municipal de {m.nome} em {ano} é a {_data_longa(f0.data)} "
-            f"({DIAS[f0.data.weekday()]}), {m.feriado['nome']}. Todos os feriados de {m.nome} "
+    titulo = f"Feriado municipal {de(m.nome)} {ano}: {_data_longa(f0.data)} · Feriados {em(m.nome)}"
+    desc = (f"O feriado municipal {de(m.nome)} em {ano} é a {_data_longa(f0.data)} "
+            f"({DIAS[f0.data.weekday()]}), {m.feriado['nome']}. Todos os feriados {de(m.nome)} "
             f"para {ano} e {ano + 1}, com pontes, para adicionar ao calendário.")
     url = f"{SITE}/concelho/{m.id}/"
     aviso = (f'<p class="aviso">A data do feriado municipal está por confirmar. {escape(m.verificar)} '
@@ -133,7 +153,7 @@ def pagina_concelho(m: Municipio, vizinhos: list[Municipio], hoje: date) -> str:
                 for d, f in ps)
             pontes_html = f'<h3>Pontes possíveis em {a}</h3><ul class="lista pontes">{itens}</ul>'
         blocos.append(f"""<section class="cartao">
-    <h2>Feriados em {escape(m.nome)} em {a}</h2>
+    <h2>Feriados {escape(em(m.nome))} em {a}</h2>
     <ol class="lista ano">{"".join(_linha(f) for f in lista)}</ol>
     {pontes_html}
   </section>""")
@@ -142,14 +162,14 @@ def pagina_concelho(m: Municipio, vizinhos: list[Municipio], hoje: date) -> str:
     return _cabeca(titulo, desc, url, "../../") + f"""<header class="topo pequeno">
   <div class="wrap">
     <p class="migalhas"><a href="../../">Feriados de Portugal</a> › {escape(m.distrito)}</p>
-    <h1>Feriados em {escape(m.nome)}</h1>
-    <p class="lead">O feriado municipal de {escape(m.nome)} é {regra_em_texto(m.feriado["regra"])}: <strong>{escape(m.feriado["nome"])}</strong>.</p>
+    <h1>Feriados {escape(em(m.nome))}</h1>
+    <p class="lead">O feriado municipal {escape(de(m.nome))} é {regra_em_texto(m.feriado["regra"])}: <strong>{escape(m.feriado["nome"])}</strong>.</p>
   </div>
 </header>
 <main class="wrap">
   <section class="cartao destaque">
     <p id="contagem" class="contagem" hidden></p>
-    <p>Em {ano}, o feriado municipal de {escape(m.nome)} calha a <strong>{DIAS[f0.data.weekday()]}, {_data_longa(f0.data)}</strong>.
+    <p>Em {ano}, o feriado municipal {escape(de(m.nome))} calha a <strong>{DIAS[f0.data.weekday()]}, {_data_longa(f0.data)}</strong>.
     Em {ano + 1} é a {DIAS[fm[ano + 1].data.weekday()]}, {_data_longa(fm[ano + 1].data)}.{regiao}</p>
     {aviso}
     <h3>Adicionar ao calendário</h3>
@@ -159,7 +179,7 @@ def pagina_concelho(m: Municipio, vizinhos: list[Municipio], hoje: date) -> str:
   {"".join(blocos)}
   <section class="cartao nota">
     <h2>Bom saber</h2>
-    <p>O feriado municipal só se aplica dentro do concelho de {escape(m.nome)}. Para quem trabalha numa empresa privada não é obrigatório: depende do contrato ou da convenção coletiva. A câmara, os serviços públicos e as escolas do concelho costumam fechar.</p>
+    <p>O feriado municipal só se aplica dentro do concelho {escape(de(m.nome))}. Para quem trabalha numa empresa privada não é obrigatório: depende do contrato ou da convenção coletiva. A câmara, os serviços públicos e as escolas do concelho costumam fechar.</p>
   </section>
   <section class="cartao">
     <h2>Outros concelhos {_onde(m).replace("na Região", "da Região").replace("no distrito", "do distrito")}</h2>

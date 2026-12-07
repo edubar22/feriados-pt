@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .core import Feriado, feriados, municipios, nacionais, pontes
 from .ics import calendario
-from .paginas import _slug, escrever
+from .paginas import _slug, de, escrever
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -64,10 +64,10 @@ def build(destino: str | Path, hoje: date | None = None) -> Path:
                "feriado_municipal": m.feriado["nome"], "verificar": m.verificar or None,
                "anos": por_ano})
         _ics(out / "ics" / f"{m.id}.ics", calendario(
-            f"Feriados {m.nome}", f"Feriados nacionais{', regionais' if m.regiao else ''} e municipal de {m.nome}.",
+            f"Feriados {m.nome}", f"Feriados nacionais{', regionais' if m.regiao else ''} e municipal {de(m.nome)}.",
             eventos, m.id))
         _ics(out / "ics" / "pontes" / f"{m.id}.ics", calendario(
-            f"Feriados e pontes {m.nome}", f"Feriados de {m.nome} e os dias de ponte possíveis.",
+            f"Feriados e pontes {m.nome}", f"Feriados {de(m.nome)} e os dias de ponte possíveis.",
             eventos + [Feriado(d, f"Ponte ({f.nome})", "ponte") for ano in anos
                        for d, f in pontes(feriados(m, ano))], f"pontes-{m.id}"))
         indice.append({"id": m.id, "nome": m.nome, "distrito": m.distrito, "codigo": m.codigo,
