@@ -64,6 +64,15 @@ class TestDados(unittest.TestCase):
                 self.assertEqual([f.data for f in feriados(m, esperado.year)
                                   if f.ambito == "municipal"], [esperado])
 
+    def test_povoacao_sexta_feira_apos_corpo_de_deus(self):
+        for ano, esperado in [(2019, date(2019, 6, 21)),
+                              (2026, date(2026, 6, 5)),
+                              (2027, date(2027, 5, 28))]:
+            with self.subTest(ano=ano):
+                municipais = [f for f in feriados("povoacao", ano) if f.ambito == "municipal"]
+                self.assertEqual([(f.data, f.nome) for f in municipais],
+                                 [(esperado, "Sexta-feira após o Corpo de Deus")])
+
     def test_distrito_do_porto_tem_fontes(self):
         porto = [m for m in municipios() if m.distrito == "Porto"]
         self.assertEqual(len(porto), 18)
