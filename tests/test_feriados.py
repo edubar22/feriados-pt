@@ -46,6 +46,31 @@ class TestDados(unittest.TestCase):
         self.assertIn(date(2026, 6, 24), [x.data for x in f])
         self.assertEqual(len([x for x in f if not x.facultativo]), 14)
 
+    def test_feriados_municipais_verificados(self):
+        for concelho, esperado in [
+            ("castelo-branco", date(2025, 5, 6)),
+            ("castelo-branco", date(2026, 4, 21)),
+            ("santa-marta-de-penaguiao", date(2026, 7, 29)),
+            ("carrazeda-de-ansiaes", date(2026, 8, 31)),
+            # Em 2024, a terceira segunda-feira foi dia 15.
+            ("carregal-do-sal", date(2024, 7, 22)),
+            ("lajes-das-flores", date(2024, 7, 22)),
+            ("felgueiras", date(2026, 6, 29)),
+        ]:
+            with self.subTest(concelho=concelho, ano=esperado.year):
+                m = municipio(concelho)
+                self.assertTrue(m.fonte.startswith("https://"))
+                self.assertFalse(m.verificar)
+                self.assertEqual([f.data for f in feriados(m, esperado.year)
+                                  if f.ambito == "municipal"], [esperado])
+
+    def test_distrito_do_porto_tem_fontes(self):
+        porto = [m for m in municipios() if m.distrito == "Porto"]
+        self.assertEqual(len(porto), 18)
+        for m in porto:
+            with self.subTest(concelho=m.id):
+                self.assertTrue(m.fonte.startswith("https://"))
+
     def test_funchal_tem_regionais(self):
         f = feriados("funchal", 2026)
         self.assertTrue(any(x.ambito == "regional" and x.data == date(2026, 7, 1) for x in f))
